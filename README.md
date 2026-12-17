@@ -171,3 +171,20 @@ Remove the control (or its column) from your forms and publish them, then delete
 - **Undocumented services**: the control reads data through the Customer Insights - Journeys services that Microsoft's own insights pages use. They aren't documented public APIs, so a Microsoft update could change them; new versions of this control will follow.
 - **Permissions**: everything runs as the signed-in user with their own permissions. Nothing is sent outside your Dynamics 365 environment.
 - **Load times**: the first visit to a detail page asks the services for a lot of figures and can take several seconds. Returning to it within 5 minutes is instant.
+
+## Feedback and how this was built
+
+This is a free community tool. It's not a Microsoft product, and Microsoft doesn't support it. It's maintained in my spare time, so there's no SLA or warranty. Please try it in a sandbox or dev environment before you put it on production forms.
+
+**It was built with AI.** I designed it, decided what it should do, and tested it against real Customer Insights - Journeys data in my own sandbox. Most of the code was written by Claude, an AI assistant, working from my direction and feedback. I'm telling you this up front so you can decide how much to trust it and test it with that in mind.
+
+**I'd love your feedback**, especially on:
+
+- numbers that don't match Microsoft's built-in Insights tab
+- channels, events or scenarios it misses or gets wrong
+- errors, or anything slow to load
+- what you'd want it to show next
+- corrections to the translations if you use it in another language
+
+Open an issue or message me on LinkedIn. If you report a problem, it helps to include your control version (shown in the solution), what you expected to see, and a screenshot with any personal data hidden.
+
