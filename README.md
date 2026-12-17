@@ -120,7 +120,7 @@ If the interactions service does report an event as well, it isn't counted twice
 
 ### 2. Add a column for the control
 
-The control sits on a **single line of text** column. It never reads or changes the column's value; the column just gives the control a place on the form. Create a new column for it, for example *Insights*, on the **contact** and/or **lead** table.
+The control sits on a **single line of text** column. It never reads or changes the column's value; the column just gives the control a place on the form. You can use the existing *Insights* field, on the **contact** and/or **lead** table which is sued to bind the out of the box insights control.
 
 ### 3. Add the column to the form
 
