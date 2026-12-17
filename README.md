@@ -118,13 +118,13 @@ If the interactions service does report an event as well, it isn't counted twice
 1. Download `CIJInsightsControl_<version>_managed.zip` from [Releases](../../releases/latest).
 2. In [Power Apps](https://make.powerapps.com), choose the environment, go to **Solutions** → **Import solution**, browse to the zip and import it.
 
-### 2. Add a column for the control
+### 2. A column for the control
 
 The control sits on a **single line of text** column. It never reads or changes the column's value; the column just gives the control a place on the form. You can use the existing *Insights* field, on the **contact** and/or **lead** table which is sued to bind the out of the box insights control.
 
 ### 3. Add the column to the form
 
-Open the contact or lead form in the form designer, ideally in a solution of your own, and add a tab for the control, for example *Insights (control)*.
+Open the contact or lead form in the form designer, ideally in a solution of your own, and add a tab for the control, and add the column *Insights (control)*.
 
 ![Add the column to the form and hide its label](images/install-1-add-column.png)
 
