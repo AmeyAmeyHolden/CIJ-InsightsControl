@@ -4,7 +4,7 @@ A control for Dynamics 365 **contact** and **lead** forms that shows everything 
 
 It uses the same insights services as Microsoft's built-in Insights tab, so the numbers match, and adds a single overview, drill-down detail pages, message previews, event records, a lead's parent contact and multi-language support.
 
-**[Download the latest managed solution](../../releases/latest)**: `CIJInsightsControl_<version>_managed.zip`
+**[Download the latest managed solution](../../releases/latest)**
 
 ---
 
