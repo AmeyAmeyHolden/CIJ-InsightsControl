@@ -4,7 +4,7 @@ A control for Dynamics 365 **contact** and **lead** forms that shows everything 
 
 It uses the same insights services as Microsoft's built-in Insights tab, so the numbers match, and adds a single overview, drill-down detail pages, message previews, event records, a lead's parent contact and multi-language support.
 
-**[Download the latest managed solution](../../releases/latest)**
+**[Download the latest managed solution](../../releases/latest)**: `CIJInsightsControl_<version>_managed.zip`
 
 ---
 
@@ -41,21 +41,21 @@ The tab opens on an overview of the record's activity in the selected period.
   - Search by name, or tick **Include segments they're not in** to see the rest.
   - Each segment name links to the segment.
 - **Breakdown**: sortable tables of the period's activity, one tab each for:
-  - **Messages**: sent, delivered, opened and clicked per email or text message, with a preview button.
+  - **Messages**: sent, delivered, opened and clicked per email or text message, whether it's commercial or transactional, its purpose and topic, and a preview button.
   - **Journeys**: runs, deliveries, opens, clicks and delivery issues per journey.
   - **Forms**: visits and submissions per form.
   - **Links clicked**: each link, the message or page it was in, and the last click.
   - **Events**: registrations, check-ins, waitlists and cancellations per event.
   - **Pages visited**: visits per page and the last visit.
 - **Activity**: every interaction, newest first.
-  - Each row shows the time, a badge with one colour per channel, the interaction type and its details: the message, journey, form, link, page or event, each linking to its record.
+  - Each row shows the time, a badge with one colour per channel, the interaction type and its details: the message, journey, form, link, page or event, each linking to its record. Messages also show a **Commercial** or **Transactional** tag and their purpose › topic.
   - Filter by channel or interaction type, or search the text.
   - Rows load 50 at a time with **Show more**.
-  - **Export CSV** downloads the filtered list. In regions that write decimals with a comma, the file uses semicolons so it opens correctly in Excel.
+  - **Export CSV** downloads the filtered list, including each message's type, purpose and topic. In regions that write decimals with a comma, the file uses semicolons so it opens correctly in Excel.
 
 ### Message previews
 
-- **Email**: opens the email exactly as this person received it, with the subject, sender and time sent, and a link to the email record. The content is shown in a secure frame that can't run scripts.
+- **Email**: opens the email exactly as this person received it, with the subject, sender, time sent, whether it's commercial or transactional, its purpose and topic, and a link to the email record. The content is shown in a secure frame that can't run scripts.
 - **Text message**: shows the message template filled in with the record's current details. Customer Insights - Journeys doesn't keep the personalised text it sent, so the preview highlights which parts came from the record, which are default values and which couldn't be filled.
 
 ### Detail pages
@@ -65,6 +65,8 @@ Each channel has a detail page laid out like Microsoft's built-in insights pages
 - **Summary**: sent, delivered, opened and clicked shown as bars, plus pie charts such as opens by email client and clicks by device type.
 - **Sections**: for example delivered, opened, clicked, failed, blocked and marked as spam. Each section shows its figures and a table of the individual interactions, with links to the email, journey, form submission or record.
 - **Show more** loads further rows.
+- On the Email, Text message and Push notification pages, every table gets **Type** (commercial or transactional) and **Purpose / topic** columns next to the message.
+- The Email page also has a **By type, purpose and topic** section: how many commercial and transactional emails were sent, and a table of emails, sent, delivered, opened, clicked and blocked for each purpose and topic.
 - A breadcrumb leads back to the overview. Clicking a number on a tile opens the page scrolled to that section.
 
 ### Leads and their parent contact
@@ -80,6 +82,13 @@ With **Both** selected:
 - Detail page tables are merged, newest first, with a Record column.
 - Segments list membership for both records, each tagged.
 - Previews and form submissions use whichever record actually received the message or submitted the form.
+
+### Commercial or transactional, purpose and topic
+
+Every email, text message and push notification shows whether it's **commercial** or **transactional** and the consent **purpose** and **topic** it's sent under, each linking to its record. This helps explain why a message was blocked for consent, or why someone who unsubscribed from a topic still received a transactional email.
+
+- Commercial or transactional comes from the purpose's type (Commercial Communication or Transactional Communication), since that's what consent is checked against. If a message has no purpose, its own message designation is used.
+- These are the message's **current** settings. The interactions don't record the purpose or topic they were sent with, so if a message's purpose or topic was changed after it was sent, the control shows the new one.
 
 ### Events
 
@@ -118,13 +127,13 @@ If the interactions service does report an event as well, it isn't counted twice
 1. Download `CIJInsightsControl_<version>_managed.zip` from [Releases](../../releases/latest).
 2. In [Power Apps](https://make.powerapps.com), choose the environment, go to **Solutions** → **Import solution**, browse to the zip and import it.
 
-### 2. A column for the control
+### 2. Add a column for the control
 
-The control sits on a **single line of text** column. It never reads or changes the column's value; the column just gives the control a place on the form. You can use the existing *Insights* field, on the **contact** and/or **lead** table which is sued to bind the out of the box insights control.
+The control sits on a **single line of text** column. It never reads or changes the column's value; the column just gives the control a place on the form. Create a new column for it, for example *Insights*, on the **contact** and/or **lead** table.
 
 ### 3. Add the column to the form
 
-Open the contact or lead form in the form designer, ideally in a solution of your own, and add a tab for the control, and add the column *Insights (control)*.
+Open the contact or lead form in the form designer, ideally in a solution of your own, and add a tab for the control, for example *Insights (control)*.
 
 ![Add the column to the form and hide its label](images/install-1-add-column.png)
 
@@ -171,20 +180,3 @@ Remove the control (or its column) from your forms and publish them, then delete
 - **Undocumented services**: the control reads data through the Customer Insights - Journeys services that Microsoft's own insights pages use. They aren't documented public APIs, so a Microsoft update could change them; new versions of this control will follow.
 - **Permissions**: everything runs as the signed-in user with their own permissions. Nothing is sent outside your Dynamics 365 environment.
 - **Load times**: the first visit to a detail page asks the services for a lot of figures and can take several seconds. Returning to it within 5 minutes is instant.
-
-## Feedback and how this was built
-
-This is a free community tool. It's not a Microsoft product, and Microsoft doesn't support it. It's maintained in my spare time, so there's no SLA or warranty. Please try it in a sandbox or dev environment before you put it on production forms.
-
-**It was built with AI.** I designed it, decided what it should do, and tested it against real Customer Insights - Journeys data in my own sandbox. Most of the code was written by Claude, an AI assistant, working from my direction and feedback. I'm telling you this up front so you can decide how much to trust it and test it with that in mind.
-
-**I'd love your feedback**, especially on:
-
-- numbers that don't match Microsoft's built-in Insights tab
-- channels, events or scenarios it misses or gets wrong
-- errors, or anything slow to load
-- what you'd want it to show next
-- corrections to the translations if you use it in another language
-
-Open an issue or message me on LinkedIn. If you report a problem, it helps to include your control version (shown in the solution), what you expected to see, and a screenshot with any personal data hidden.
-
