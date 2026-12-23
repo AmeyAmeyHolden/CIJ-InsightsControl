@@ -88,7 +88,7 @@ With **Both** selected:
 Every email, text message and push notification shows whether it's **commercial** or **transactional** and the consent **purpose** and **topic** it's sent under, each linking to its record. This helps explain why a message was blocked for consent, or why someone who unsubscribed from a topic still received a transactional email.
 
 - Commercial or transactional comes from the purpose's type (Commercial Communication or Transactional Communication), since that's what consent is checked against. If a message has no purpose, its own message designation is used.
-- These are the message's **current** settings. The interactions don't record the purpose or topic they were sent with, so if a message's purpose or topic was changed after it was sent, the control shows the new one.
+- These are the message's **current** settings. The interaction data (what Microsoft's insights pages and the Fabric export use) doesn't include the purpose or topic a message was sent with, so if a message's purpose or topic was changed after it was sent, the control shows the new one.
 
 ### Events
 
