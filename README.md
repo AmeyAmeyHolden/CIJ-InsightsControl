@@ -65,6 +65,7 @@ Each channel has a detail page laid out like Microsoft's built-in insights pages
 - **Summary**: sent, delivered, opened and clicked shown as bars, plus pie charts such as opens by email client and clicks by device type.
 - **Sections**: for example delivered, opened, clicked, failed, blocked and marked as spam. Each section shows its figures and a table of the individual interactions, with links to the email, journey, form submission or record.
 - **Show more** loads further rows.
+- Hover over a rate (dotted underline) to see how it's worked out, with the numbers for the selected period. For example, *Click rate = Unique clicks ÷ Delivered: 1 ÷ 29 = 3.4%*. The open and click rates on the overview tiles explain theirs too.
 - On the Email, Text message and Push notification pages, every table gets **Type** (commercial or transactional) and **Purpose / topic** columns next to the message.
 - The Email page also has a **By type, purpose and topic** section: how many commercial and transactional emails were sent, and a table of emails, sent, delivered, opened, clicked and blocked for each purpose and topic.
 - A breadcrumb leads back to the overview. Clicking a number on a tile opens the page scrolled to that section.
